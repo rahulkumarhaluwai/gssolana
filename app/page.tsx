@@ -98,8 +98,9 @@ export default function Home() {
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div>
                 <h1 className="font-black tracking-tight text-foreground">
-                  <span className="block text-6xl md:text-7xl">Anchor</span>
-                  <span className="block text-7xl md:text-8xl">Vault</span>
+                  <span className="block text-6xl md:text-7xl">🗳️ Solana Voting DApp</span>
+                  <span className="block text-7xl md:text-8xl">Create decentralized polls, vote securely on Solana,
+and view live election results.</span>
                 </h1>
               </div>
 

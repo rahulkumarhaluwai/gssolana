@@ -4,6 +4,7 @@ import { useWallet } from "../../lib/wallet/context";
 import { useSendTransaction } from "../../lib/hooks/use-send-transaction";
 import { createSolanaClient } from "../../lib/solana-client";
 import { useCluster } from "../cluster-context";
+import { parseTransactionError } from "../../lib/errors";
 
 import {
   getInitPollInstructionAsync,
@@ -39,9 +40,6 @@ export function CreatePollCard() {
 
     try {
       const client = createSolanaClient(cluster);
-
-      // Registry holds the next sequential poll_id. If it doesn't exist yet
-      // (first poll ever created on this cluster), initialize it first.
       const [registryAddress] = await findPollRegistryPda();
       const maybeRegistry = await fetchMaybePollRegistry(
         client.rpc,
@@ -73,10 +71,6 @@ export function CreatePollCard() {
         description,
       });
       instructions.push(initPollIx);
-      console.log("DEBUG instructions:", JSON.stringify(instructions.map(ix => ({
-  program: ix.programAddress,
-  dataHex: Buffer.from(ix.data).toString("hex"),
-})), null, 2));
       const signature = await send({ instructions });
 
       toast.success("Poll created!", {
@@ -91,9 +85,7 @@ export function CreatePollCard() {
       setEnd("");
     } catch (err) {
       console.error(err);
-      toast.error(
-        err instanceof Error ? err.message : "Failed to create poll"
-      );
+      toast.error(parseTransactionError(err));
     }
   };
 

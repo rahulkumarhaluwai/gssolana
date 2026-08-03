@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useWallet } from "../../lib/wallet/context";
 import { useSendTransaction } from "../../lib/hooks/use-send-transaction";
-
+import { parseTransactionError } from "../../lib/errors";
 import { getInitializeCandidateInstructionAsync } from "../../generated/voting";
 
 export function AddCandidateCard() {
@@ -39,9 +39,7 @@ export function AddCandidateCard() {
       setCandidate("");
     } catch (err) {
       console.error(err);
-      toast.error(
-        err instanceof Error ? err.message : "Failed to add candidate"
-      );
+      toast.error(parseTransactionError(err));
     }
   };
 

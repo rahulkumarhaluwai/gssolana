@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Solana dApp Starter",
-  description: "A minimal Next.js starter powered by @solana/kit",
+  title: "gssolana",
+  description: "A solana voting dApp built with Next.js, TypeScript, Tailwind CSS, and Solana Web3.js.",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",

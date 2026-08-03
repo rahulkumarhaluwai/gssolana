@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-
+import { parseTransactionError } from "../../lib/errors";
 import { useWallet } from "../../lib/wallet/context";
 import { useSendTransaction } from "../../lib/hooks/use-send-transaction";
 import { createSolanaClient } from "../../lib/solana-client";
@@ -48,9 +48,6 @@ export function VoteCard() {
       const [pollAddress] = await findPollAccountPda({ pollId: pollIdBig });
       const maybePoll = await fetchMaybePollAccount(client.rpc, pollAddress);
 
-console.log("DEBUG poll:", JSON.stringify(maybePoll, (k, v) =>
-  typeof v === "bigint" ? v.toString() : v, 2));
-
 if (!maybePoll.exists) {
         toast.error("Poll not found");
         return;
@@ -87,9 +84,7 @@ if (!maybePoll.exists) {
       setCandidates(loaded);
     } catch (err) {
       console.error(err);
-      toast.error(
-        err instanceof Error ? err.message : "Failed to load candidates"
-      );
+      toast.error(parseTransactionError(err));
     } finally {
       setLoadingCandidates(false);
     }
@@ -122,7 +117,7 @@ if (!maybePoll.exists) {
       setSelectedCandidate("");
     } catch (err) {
       console.error(err);
-      toast.error(err instanceof Error ? err.message : "Failed to vote");
+      toast.error(parseTransactionError(err));
     }
   };
 

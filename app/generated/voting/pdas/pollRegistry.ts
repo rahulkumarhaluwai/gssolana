@@ -17,7 +17,7 @@ export async function findPollRegistryPda(
   config: { programAddress?: Address | undefined } = {},
 ): Promise<ProgramDerivedAddress> {
   const {
-    programAddress = "FuWKdt3YqVYjYuXkpXTiHFNdkyW3gTqvPL6sBBxmZZrp" as Address<"FuWKdt3YqVYjYuXkpXTiHFNdkyW3gTqvPL6sBBxmZZrp">,
+    programAddress = "AgHY6vfPzSzeEtCj7zyoDurpqiTkuHd3rd23dX6aVEaw" as Address<"AgHY6vfPzSzeEtCj7zyoDurpqiTkuHd3rd23dX6aVEaw">,
   } = config;
   return await getProgramDerivedAddress({
     programAddress,

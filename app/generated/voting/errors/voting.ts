@@ -26,9 +26,12 @@ export const VOTING_ERROR__INVALID_TIME_RANGE = 0x1773; // 6003
 export const VOTING_ERROR__POLL_CLOSED = 0x1774; // 6004
 /** PollIdMismatch: Poll id does not match the current registry count */
 export const VOTING_ERROR__POLL_ID_MISMATCH = 0x1775; // 6005
+/** MaxCandidatesReached: This poll already has the maximum number of candidates */
+export const VOTING_ERROR__MAX_CANDIDATES_REACHED = 0x1776; // 6006
 
 export type VotingError =
   | typeof VOTING_ERROR__INVALID_TIME_RANGE
+  | typeof VOTING_ERROR__MAX_CANDIDATES_REACHED
   | typeof VOTING_ERROR__POLL_CLOSED
   | typeof VOTING_ERROR__POLL_ID_MISMATCH
   | typeof VOTING_ERROR__UNAUTHORIZED
@@ -39,6 +42,7 @@ let votingErrorMessages: Record<VotingError, string> | undefined;
 if (process.env.NODE_ENV !== "production") {
   votingErrorMessages = {
     [VOTING_ERROR__INVALID_TIME_RANGE]: `Poll end time must be after start time`,
+    [VOTING_ERROR__MAX_CANDIDATES_REACHED]: `This poll already has the maximum number of candidates`,
     [VOTING_ERROR__POLL_CLOSED]: `Poll has been closed`,
     [VOTING_ERROR__POLL_ID_MISMATCH]: `Poll id does not match the current registry count`,
     [VOTING_ERROR__UNAUTHORIZED]: `Unauthorized`,

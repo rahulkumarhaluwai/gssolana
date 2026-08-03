@@ -73,7 +73,10 @@ export function CreatePollCard() {
         description,
       });
       instructions.push(initPollIx);
-
+      console.log("DEBUG instructions:", JSON.stringify(instructions.map(ix => ({
+  program: ix.programAddress,
+  dataHex: Buffer.from(ix.data).toString("hex"),
+})), null, 2));
       const signature = await send({ instructions });
 
       toast.success("Poll created!", {

@@ -19,6 +19,8 @@ import {
   fixEncoderSize,
   getAddressDecoder,
   getAddressEncoder,
+  getArrayDecoder,
+  getArrayEncoder,
   getBooleanDecoder,
   getBooleanEncoder,
   getBytesDecoder,
@@ -64,6 +66,7 @@ export type PollAccount = {
   pollVotingEnd: bigint;
   pollOptionIndex: bigint;
   pollClosed: boolean;
+  candidateNames: Array<string>;
 };
 
 export type PollAccountArgs = {
@@ -74,6 +77,7 @@ export type PollAccountArgs = {
   pollVotingEnd: number | bigint;
   pollOptionIndex: number | bigint;
   pollClosed: boolean;
+  candidateNames: Array<string>;
 };
 
 /** Gets the encoder for {@link PollAccountArgs} account data. */
@@ -91,6 +95,12 @@ export function getPollAccountEncoder(): Encoder<PollAccountArgs> {
       ["pollVotingEnd", getU64Encoder()],
       ["pollOptionIndex", getU64Encoder()],
       ["pollClosed", getBooleanEncoder()],
+      [
+        "candidateNames",
+        getArrayEncoder(
+          addEncoderSizePrefix(getUtf8Encoder(), getU32Encoder()),
+        ),
+      ],
     ]),
     (value) => ({ ...value, discriminator: POLL_ACCOUNT_DISCRIMINATOR }),
   );
@@ -110,6 +120,10 @@ export function getPollAccountDecoder(): Decoder<PollAccount> {
     ["pollVotingEnd", getU64Decoder()],
     ["pollOptionIndex", getU64Decoder()],
     ["pollClosed", getBooleanDecoder()],
+    [
+      "candidateNames",
+      getArrayDecoder(addDecoderSizePrefix(getUtf8Decoder(), getU32Decoder())),
+    ],
   ]);
 }
 

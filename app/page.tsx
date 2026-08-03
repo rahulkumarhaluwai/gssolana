@@ -8,6 +8,8 @@ import { WalletButton } from "./components/wallet-button";
 import { CreatePollCard } from "./components/voting/CreatePollCard";
 import { VoteCard } from "./components/voting/VoteCard";
 import { PollList } from "./components/voting/PollList";
+import { AddCandidateCard } from "./components/voting/AddCandidateCard";
+
 export default function Home() {
   const { wallet, status } = useWallet();
   const address = wallet?.account.address;
@@ -64,8 +66,9 @@ export default function Home() {
           {/* Voting Section */}
           <div className="space-y-8 pb-20">
             <CreatePollCard />
-            <VoteCard />
+            <AddCandidateCard />
             <PollList />
+            <VoteCard />
           </div>
         </main>
       </div>

@@ -58,21 +58,21 @@ export function PollList() {
           pollAddresses
         );
 
-        const loaded: PollListItem[] = accounts
-          .map((acc, i) =>
-            acc.exists
-              ? {
-                  address: acc.address,
-                  pollId: BigInt(i),
-                  pollName: acc.data.pollName,
-                  pollDescription: acc.data.pollDescription,
-                  pollVotingStart: acc.data.pollVotingStart,
-                  pollVotingEnd: acc.data.pollVotingEnd,
-                  pollClosed: acc.data.pollClosed,
-                }
-              : null
-          )
-          .filter((p): p is PollListItem => p !== null);
+const loaded = accounts.flatMap((acc, i): PollListItem[] =>
+  acc.exists
+    ? [
+        {
+          address: acc.address,
+          pollId: BigInt(i),
+          pollName: acc.data.pollName,
+          pollDescription: acc.data.pollDescription,
+          pollVotingStart: acc.data.pollVotingStart,
+          pollVotingEnd: acc.data.pollVotingEnd,
+          pollClosed: acc.data.pollClosed,
+        },
+      ]
+    : []
+);
 
         setPolls(loaded);
       } catch (err) {

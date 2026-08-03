@@ -30,7 +30,7 @@ import {
 } from "../instructions";
 
 export const VOTING_PROGRAM_ADDRESS =
-  "FuWKdt3YqVYjYuXkpXTiHFNdkyW3gTqvPL6sBBxmZZrp" as Address<"FuWKdt3YqVYjYuXkpXTiHFNdkyW3gTqvPL6sBBxmZZrp">;
+  "AgHY6vfPzSzeEtCj7zyoDurpqiTkuHd3rd23dX6aVEaw" as Address<"AgHY6vfPzSzeEtCj7zyoDurpqiTkuHd3rd23dX6aVEaw">;
 
 export enum VotingAccount {
   CandidateAccount,
@@ -165,7 +165,7 @@ export function identifyVotingInstruction(
 }
 
 export type ParsedVotingInstruction<
-  TProgram extends string = "FuWKdt3YqVYjYuXkpXTiHFNdkyW3gTqvPL6sBBxmZZrp",
+  TProgram extends string = "AgHY6vfPzSzeEtCj7zyoDurpqiTkuHd3rd23dX6aVEaw",
 > =
   | ({
       instructionType: VotingInstruction.ClosePoll;

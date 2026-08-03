@@ -10,4 +10,13 @@ pub enum ErrorCode {
 
     #[msg("Voting has ended")]
     VotingEnded,
+
+    #[msg("Poll end time must be after start time")]
+    InvalidTimeRange,
+
+    #[msg("Poll has been closed")]
+    PollClosed,
+
+    #[msg("Poll id does not match the current registry count")]
+    PollIdMismatch,
 }

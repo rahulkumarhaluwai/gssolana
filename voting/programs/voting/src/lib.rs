@@ -3,10 +3,12 @@ pub mod error;
 pub mod state;
 
 use anchor_lang::prelude::*;
+
+pub use constants::*;
 use crate::error::ErrorCode;
 pub use state::*;
 
-declare_id!("FuWKdt3YqVYjYuXkpXTiHFNdkyW3gTqvPL6sBBxmZZrp");
+declare_id!("AgHY6vfPzSzeEtCj7zyoDurpqiTkuHd3rd23dX6aVEaw");
 
 #[program]
 pub mod voting {
@@ -60,8 +62,14 @@ poll.poll_closed = false;
         ErrorCode::Unauthorized
     );
 
-    ctx.accounts.candidate_account.candidate_name = candidate;
+    require!(
+        ctx.accounts.poll_account.candidate_names.len() < MAX_CANDIDATES as usize,
+        ErrorCode::MaxCandidatesReached
+    );
+
+    ctx.accounts.candidate_account.candidate_name = candidate.clone();
     ctx.accounts.poll_account.poll_option_index += 1;
+    ctx.accounts.poll_account.candidate_names.push(candidate);
 
     Ok(())
 }
@@ -227,6 +235,9 @@ pub struct PollAccount {
     pub poll_voting_end: u64,
     pub poll_option_index: u64,
     pub poll_closed: bool,
+
+    #[max_len(10, 32)]
+    pub candidate_names: Vec<String>,
 }
 
 #[account]

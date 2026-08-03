@@ -19,4 +19,7 @@ pub enum ErrorCode {
 
     #[msg("Poll id does not match the current registry count")]
     PollIdMismatch,
+
+    #[msg("This poll already has the maximum number of candidates")]
+    MaxCandidatesReached,
 }
